@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260">
+  <defs>
+    <linearGradient id="pBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf4ff"/>
+      <stop offset="100%" stop-color="#f3e8ff"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#6b21a8" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="420" height="260" fill="url(#pBg)"/>
+  <ellipse cx="210" cy="222" rx="155" ry="18" fill="#e9d5ff" opacity="0.7"/>
+  <!-- Shampoo Bottle -->
+  <g filter="url(#sh)">
+    <rect x="74" y="70" width="64" height="142" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="92" y="48" width="28" height="24" rx="6" fill="#1d4ed8"/>
+    <rect x="82" y="114" width="48" height="54" rx="8" fill="#2563eb"/>
+  </g>
+  <!-- Hand Wash Pump -->
+  <g filter="url(#sh)">
+    <rect x="160" y="96" width="68" height="116" rx="18" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+    <rect x="184" y="72" width="20" height="24" fill="#ffffff"/>
+    <path d="M180,62 L214,62 L214,72 L180,72 Z" fill="#ffffff"/>
+    <rect x="170" y="130" width="48" height="44" rx="8" fill="#ffffff" opacity="0.92"/>
+    <path d="M188,152 L200,152 M194,146 L194,158" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Body Lotion Bottle -->
+  <g filter="url(#sh)">
+    <rect x="248" y="88" width="58" height="124" rx="16" fill="#f9a8d4" stroke="#db2777" stroke-width="2"/>
+    <rect x="268" y="64" width="18" height="24" fill="#fdf2f8"/>
+    <rect x="256" y="122" width="42" height="46" rx="6" fill="#ffffff" opacity="0.9"/>
+  </g>
+  <!-- Toothbrush & Sponge -->
+  <g filter="url(#sh)">
+    <rect x="330" y="54" width="12" height="158" rx="6" fill="#0ea5e9"/>
+    <rect x="318" y="58" width="14" height="32" rx="4" fill="#ffffff"/>
+    <ellipse cx="354" cy="192" rx="34" ry="20" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+  </g>
+</svg>

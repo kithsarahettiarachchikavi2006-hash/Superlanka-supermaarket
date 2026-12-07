@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260">
+  <defs>
+    <linearGradient id="vBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <radialGradient id="tomR" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="55%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#14532d" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="420" height="260" fill="url(#vBg)"/>
+  <ellipse cx="210" cy="222" rx="155" ry="18" fill="#bbf7d0" opacity="0.7"/>
+  <!-- Pumpkin -->
+  <g filter="url(#sh)">
+    <ellipse cx="112" cy="154" rx="54" ry="44" fill="#ea580c"/>
+    <ellipse cx="112" cy="154" rx="34" ry="44" fill="#f97316"/>
+    <ellipse cx="112" cy="154" rx="16" ry="44" fill="#fb923c"/>
+    <path d="M106,110 Q112,86 122,92 L118,112 Z" fill="#15803d"/>
+  </g>
+  <!-- Carrots -->
+  <g filter="url(#sh)">
+    <path d="M175,184 L268,122 L280,144 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+    <path d="M188,198 L285,146 L294,166 Z" fill="#ea580c" stroke="#c2410c" stroke-width="1.5"/>
+    <path d="M274,132 Q294,104 304,116" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M286,154 Q308,132 318,146" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- Tomatoes -->
+  <g filter="url(#sh)">
+    <circle cx="298" cy="178" r="32" fill="url(#tomR)"/>
+    <path d="M298,146 L290,138 M298,146 L306,138 M298,146 L298,135" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="348" cy="186" r="28" fill="url(#tomR)"/>
+  </g>
+  <!-- Potatoes & Onion -->
+  <g filter="url(#sh)">
+    <ellipse cx="182" cy="196" rx="30" ry="20" fill="#d6b484" stroke="#a17a49" stroke-width="2"/>
+    <circle cx="238" cy="194" r="22" fill="#be185d"/>
+    <path d="M238,172 L238,162" stroke="#831843" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Lanka Supermarket — Smart Shopping Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home" title="Return to Main Menu">
+        <div class="brand-logo">SL</div>
+        <div>
+          <div class="brand-title">SUPER LANKA</div>
+          <div class="brand-sub">Smart Shopping Assistant</div>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Portal Navigation">
+        <button class="nav-pill active" data-view="main">Main Menu</button>
+        <button class="nav-pill" data-view="customer">Customer Portal</button>
+        <button class="nav-pill" data-view="officer">Officer Portal</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="cart-trigger" id="open-cart-btn" type="button">
+          <span>🛒 Cart</span>
+          <span class="cart-badge" id="nav-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== MAIN MENU VIEW ==================== -->
+    <section id="view-main" class="view-section">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-kicker">🇱🇰 Super Lanka Supermarket Management System</div>
+          <h1 class="hero-title">Fresh Groceries, Smart Checkout &amp; Live Inventory.</h1>
+          <p class="hero-subtitle">
+            Welcome to Super Lanka's Smart Shopping Assistant. Browse 50+ everyday Sri Lankan
+            groceries, fresh produce, beverages, and household essentials—or manage stock and
+            sales from the Officer Portal.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-accent" id="hero-shop-btn" type="button">
+              🛍️ Enter Customer Portal
+            </button>
+            <button class="btn btn-outline" id="hero-officer-btn" type="button" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.3);">
+              🔐 Officer Login
+            </button>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img id="hero-banner-img" src="assets/hero-supermarket.svg" alt="Super Lanka Supermarket fresh aisles and produce" />
+          <div class="hero-media-overlay"></div>
+          <div class="hero-floating-stats">
+            <div class="floating-stat">
+              <div class="floating-stat-val" id="stat-total-products">51</div>
+              <div class="floating-stat-lbl">Products Listed</div>
+            </div>
+            <div class="floating-stat">
+              <div class="floating-stat-val" id="stat-total-stock">1,600+</div>
+              <div class="floating-stat-lbl">Units in Stock</div>
+            </div>
+            <div class="floating-stat">
+              <div class="floating-stat-val" id="stat-total-sales">Rs. 0.00</div>
+              <div class="floating-stat-lbl">Session Revenue</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Main Menu</h2>
+          <p class="section-desc">Choose a portal to begin shopping or managing Super Lanka inventory.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="reset-demo-btn" type="button">
+          ↺ Reset Demo Data
+        </button>
+      </div>
+
+      <div class="portal-grid">
+        <article class="portal-card">
+          <div>
+            <div class="portal-icon green">🛒</div>
+            <h3>1. Customer Portal</h3>
+            <p>Self-service smart shopping experience with live stock validation and itemized billing.</p>
+            <ul class="portal-features">
+              <li>View all products in Grid or Table mode</li>
+              <li>Search instantly by Product ID or Name</li>
+              <li>Add to cart with real-time stock checks</li>
+              <li>View bill, confirm checkout &amp; print receipt</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" id="card-customer-btn" type="button">
+            Open Customer Portal →
+          </button>
+        </article>
+
+        <article class="portal-card">
+          <div>
+            <div class="portal-icon amber">📊</div>
+            <h3>2. Officer Portal</h3>
+            <p>Staff management console protected by officer credentials for inventory and revenue.</p>
+            <ul class="portal-features">
+              <li>Add new products with price &amp; stock validation</li>
+              <li>Update prices and restock existing items</li>
+              <li>Low-stock alert monitor (stock &le; 5)</li>
+              <li>Live sales report &amp; receipt history</li>
+            </ul>
+          </div>
+          <button class="btn btn-accent" id="card-officer-btn" type="button">
+            Open Officer Portal →
+          </button>
+        </article>
+
+        <article class="portal-card">
+          <div>
+            <div class="portal-icon slate">🚪</div>
+            <h3>3. End / Lock Session</h3>
+            <p>Safely close your current shopping session, discard unpurchased carts, or lock staff access.</p>
+            <ul class="portal-features">
+              <li>Discards unpurchased cart without changing stock</li>
+              <li>Logs out Officer Portal if signed in</li>
+              <li>Displays farewell summary screen</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" id="card-exit-btn" type="button">
+            End Session
+          </button>
+        </article>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-desc">Click any department to jump directly into those aisles in the Customer Portal.</p>
+        </div>
+      </div>
+      <div class="category-showcase" id="main-category-showcase"></div>
+    </section>
+
+    <!-- ==================== CUSTOMER PORTAL VIEW ==================== -->
+    <section id="view-customer" class="view-section hidden">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Customer Portal</h2>
+          <p class="section-desc">Browse products, search by ID, build your cart, and complete checkout.</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-outline btn-sm" id="customer-view-cart-btn" type="button">
+            🧾 View Cart &amp; Bill
+          </button>
+          <button class="btn btn-danger btn-sm" id="customer-cancel-cart-btn" type="button">
+            ✕ Cancel Cart
+          </button>
+          <button class="btn btn-ghost btn-sm" id="customer-back-main-btn" type="button">
+            ← Back to Main Menu
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-group">
+          <input
+            type="text"
+            id="customer-search-input"
+            class="input"
+            placeholder="Search by Product ID (e.g. 101) or product name..."
+            aria-label="Search products by ID or name"
+          />
+          <button class="btn btn-primary" id="customer-id-search-btn" type="button">
+            Search ID
+          </button>
+          <button class="btn btn-ghost" id="customer-clear-search-btn" type="button">
+            Clear
+          </button>
+        </div>
+
+        <div class="toolbar-controls">
+          <select id="customer-sort-select" class="input" style="width: auto;">
+            <option value="default">Sort: Default Order</option>
+            <option value="id-asc">ID: Low to High</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+
+          <button class="btn btn-outline btn-sm" id="toggle-display-mode-btn" type="button">
+            ☰ Table View
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="customer-category-pills"></div>
+
+      <div id="customer-products-grid" class="products-grid"></div>
+
+      <div id="customer-products-table-wrap" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Product</th>
+              <th>Category</th>
+              <th class="text-right">Price (Rs.)</th>
+              <th class="text-right">Stock</th>
+              <th class="text-right">Add to Cart</th>
+            </tr>
+          </thead>
+          <tbody id="customer-products-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="customer-empty-state" class="panel-card hidden" style="text-align: center; padding: 48px 20px;">
+        <h3 style="margin-bottom: 6px;">Product not found.</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">No products matched your search or category filter.</p>
+        <button class="btn btn-outline" id="reset-customer-filters-btn" type="button">Show All Products</button>
+      </div>
+    </section>
+
+    <!-- ==================== OFFICER PORTAL VIEW ==================== -->
+    <section id="view-officer" class="view-section hidden">
+      <!-- Officer Login Card -->
+      <div id="officer-login-view" class="login-card">
+        <div class="portal-icon amber" style="margin: 0 auto 14px;">🔐</div>
+        <h2 style="text-align: center; margin-bottom: 6px;">Officer Login</h2>
+        <p style="text-align: center; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 22px;">
+          Sign in to manage Super Lanka inventory, pricing, low-stock alerts, and sales reports.
+        </p>
+
+        <form id="officer-login-form">
+          <div class="form-group">
+            <label for="officer-username">Username</label>
+            <input type="text" id="officer-username" class="input" placeholder="Enter username" required />
+          </div>
+          <div class="form-group">
+            <label for="officer-password">Password</label>
+            <input type="password" id="officer-password" class="input" placeholder="Enter password" required />
+          </div>
+          <div id="officer-login-error" class="hidden" style="color: var(--danger); font-size: 0.84rem; font-weight: 700; margin-bottom: 12px;">
+            Bad username or password.
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Officer Portal</button>
+        </form>
+
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span style="font-size: 0.78rem; color: var(--text-muted);">
+            Demo credentials: <code>superlanka</code> / <code>superlanka123</code>
+          </span>
+          <button type="button" class="btn btn-ghost btn-sm" id="autofill-officer-btn">Auto-fill</button>
+        </div>
+      </div>
+
+      <!-- Officer Dashboard -->
+      <div id="officer-dashboard-view" class="hidden">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Officer Portal</h2>
+            <p class="section-desc">Inventory control, pricing updates, low-stock alerts, and revenue analytics.</p>
+          </div>
+          <button class="btn btn-danger btn-sm" id="officer-logout-btn" type="button">
+            ⏻ Logout
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Products</div>
+            <div class="kpi-value" id="kpi-products">0</div>
+            <div class="kpi-sub">Active SKUs in catalog</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Stock Units</div>
+            <div class="kpi-value" id="kpi-units">0</div>
+            <div class="kpi-sub">Units across 6 categories</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Low Stock (&le; 5)</div>
+            <div class="kpi-value" id="kpi-low-stock" style="color: var(--accent);">0</div>
+            <div class="kpi-sub">Items needing restock</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Completed Purchases</div>
+            <div class="kpi-value" id="kpi-purchases">0</div>
+            <div class="kpi-sub">Receipts issued</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Revenue</div>
+            <div class="kpi-value" id="kpi-revenue" style="color: var(--primary);">Rs. 0.00</div>
+            <div class="kpi-sub">Gross session sales</div>
+          </div>
+        </div>
+
+        <div class="officer-tabs">
+          <button class="filter-chip active" data-officer-tab="inventory">1. View Products</button>
+          <button class="filter-chip" data-officer-tab="add">2. Add New Product</button>
+          <button class="filter-chip" data-officer-tab="update">3. Update Product</button>
+          <button class="filter-chip" data-officer-tab="low-stock">4. Low Stock (&le; 5)</button>
+          <button class="filter-chip" data-officer-tab="sales">5. Sales Report</button>
+        </div>
+
+        <!-- Tab 1: Inventory -->
+        <div id="officer-tab-inventory" class="officer-tab-panel">
+          <div class="toolbar">
+            <div class="search-group">
+              <input type="text" id="officer-search-input" class="input" placeholder="Filter inventory by ID, product name, or category..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th class="text-right">Price (Rs.)</th>
+                  <th class="text-right">Stock</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="officer-inventory-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Add Product -->
+        <div id="officer-tab-add" class="officer-tab-panel hidden">
+          <div class="panel-card" style="max-width: 560px;">
+            <h3 style="margin-bottom: 6px;">Add New Product</h3>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px;">
+              Product ID must be unique and non-empty. Price must be &gt; 0 (max 2 decimals), and stock &ge; 0.
+            </p>
+            <form id="add-product-form">
+              <div class="form-group">
+                <label for="new-prod-id">New Product ID</label>
+                <input type="text" id="new-prod-id" class="input" placeholder="e.g. 254" required />
+              </div>
+              <div class="form-group">
+                <label for="new-prod-name">Product Name</label>
+                <input type="text" id="new-prod-name" class="input" placeholder="e.g. Milo 400g" required />
+              </div>
+              <div class="form-group">
+                <label for="new-prod-category">Category</label>
+                <select id="new-prod-category" class="input">
+                  <option value="Groceries">Groceries</option>
+                  <option value="Beverages">Beverages</option>
+                  <option value="Fruits">Fruits</option>
+                  <option value="Vegetables">Vegetables</option>
+                  <option value="Household">Household</option>
+                  <option value="Personal Care">Personal Care</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="form-group">
+                  <label for="new-prod-price">Price (Rs.)</label>
+                  <input type="number" step="0.01" min="0.01" id="new-prod-price" class="input" placeholder="e.g. 650.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="new-prod-stock">Stock Quantity</label>
+                  <input type="number" step="1" min="0" id="new-prod-stock" class="input" placeholder="e.g. 25" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Add Product to Catalog</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 3: Update Product -->
+        <div id="officer-tab-update" class="officer-tab-panel hidden">
+          <div class="panel-card" style="max-width: 580px;">
+            <h3 style="margin-bottom: 6px;">Update Existing Product</h3>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px;">
+              Enter a Product ID (or click Edit from the inventory table) to update price or stock.
+            </p>
+            <div style="display: flex; gap: 10px; margin-bottom: 18px;">
+              <input type="text" id="update-lookup-id" class="input" placeholder="Enter Product ID (e.g. 101)" />
+              <button type="button" class="btn btn-outline" id="update-lookup-btn">Find Product</button>
+            </div>
+
+            <div id="update-product-editor" class="hidden" style="border-top: 1px solid var(--border); padding-top: 18px;">
+              <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px; background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-sm);">
+                <img id="update-prod-img" src="" alt="" style="width: 56px; height: 56px; border-radius: 10px; object-fit: cover;" />
+                <div>
+                  <div id="update-prod-title" style="font-weight: 800;"></div>
+                  <div id="update-prod-meta" style="font-size: 0.82rem; color: var(--text-muted);"></div>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <form id="update-price-form">
+                  <div class="form-group">
+                    <label for="update-new-price">New Price (Rs.)</label>
+                    <input type="number" step="0.01" min="0.01" id="update-new-price" class="input" required />
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Update Price</button>
+                </form>
+
+                <form id="update-stock-form">
+                  <div class="form-group">
+                    <label for="update-new-stock">New Stock Quantity</label>
+                    <input type="number" step="1" min="0" id="update-new-stock" class="input" required />
+                  </div>
+                  <button type="submit" class="btn btn-accent btn-sm">Update Stock</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Low Stock -->
+        <div id="officer-tab-low-stock" class="officer-tab-panel hidden">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th class="text-right">Price (Rs.)</th>
+                  <th class="text-right">Stock</th>
+                  <th class="text-right">Quick Restock</th>
+                </tr>
+              </thead>
+              <tbody id="officer-lowstock-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 5: Sales Report -->
+        <div id="officer-tab-sales" class="officer-tab-panel hidden">
+          <div class="officer-panel-grid">
+            <div class="panel-card">
+              <h3 style="margin-bottom: 12px;">Sales Summary</h3>
+              <div class="receipt-line" style="font-size: 0.96rem; padding: 10px 0; border-bottom: 1px solid var(--bg-subtle);">
+                <span>Completed purchases</span>
+                <strong id="report-purchases">0</strong>
+              </div>
+              <div class="receipt-line" style="font-size: 1.08rem; padding: 12px 0;">
+                <span>Total revenue</span>
+                <strong id="report-revenue" style="color: var(--primary);">Rs. 0.00</strong>
+              </div>
+              <h4 style="margin: 18px 0 10px; font-size: 0.9rem; color: var(--text-muted);">Revenue by Category</h4>
+              <div id="report-category-bars"></div>
+            </div>
+
+            <div class="panel-card">
+              <h3 style="margin-bottom: 12px;">Recent Receipts</h3>
+              <div id="report-receipts-list" style="display: grid; gap: 10px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>Super Lanka Supermarket Management System</strong> — Smart Shopping Assistant &bull; All prices in Sri Lankan Rupees (Rs.)
+  </footer>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cart-drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-label="Shopping Cart and Bill">
+      <div class="drawer-header">
+        <div>
+          <h3 style="font-size: 1.15rem; font-weight: 800;">Shopping Cart &amp; Bill</h3>
+          <span style="font-size: 0.8rem; color: var(--text-muted);" id="drawer-item-count">0 items in cart</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="close-cart-btn" type="button">✕ Close</button>
+      </div>
+
+      <div class="drawer-body" id="cart-drawer-items"></div>
+
+      <div class="drawer-footer">
+        <div class="bill-summary-row">
+          <span>Total Bill</span>
+          <span id="cart-total-bill" style="color: var(--primary);">Rs. 0.00</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button class="btn btn-danger" id="drawer-cancel-cart-btn" type="button">Cancel Cart</button>
+          <button class="btn btn-primary" id="drawer-checkout-btn" type="button">Checkout →</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== MODAL (CONFIRMATION / RECEIPT / EXIT) ==================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal" id="modal-content"></div>
+  </div>
+
+  <!-- ==================== TOASTS ==================== -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script src="product-visuals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+  <defs>
+    <linearGradient id="bgWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#113825"/>
+      <stop offset="55%" stop-color="#194d33"/>
+      <stop offset="100%" stop-color="#0d2619"/>
+    </linearGradient>
+    <linearGradient id="warmLight" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="woodShelf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a16227"/>
+      <stop offset="100%" stop-color="#6b3e14"/>
+    </linearGradient>
+    <linearGradient id="counterTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d9b382"/>
+      <stop offset="50%" stop-color="#e8cca3"/>
+      <stop offset="100%" stop-color="#b98e58"/>
+    </linearGradient>
+    <linearGradient id="crateWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b47b44"/>
+      <stop offset="100%" stop-color="#7c4f24"/>
+    </linearGradient>
+    <radialGradient id="appleGrad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="60%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <radialGradient id="orangeGrad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="65%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </radialGradient>
+    <radialGradient id="tomatoGrad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="50%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#05140c" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Background Store Interior -->
+  <rect width="900" height="560" fill="url(#bgWall)"/>
+
+  <!-- Ceiling Pendant Lights & Glow -->
+  <polygon points="170,70 40,420 300,420" fill="url(#warmLight)"/>
+  <polygon points="460,70 310,420 610,420" fill="url(#warmLight)"/>
+  <polygon points="730,70 590,420 870,420" fill="url(#warmLight)"/>
+
+  <g stroke="#d97706" stroke-width="3" fill="#1f2937">
+    <line x1="170" y1="0" x2="170" y2="55"/>
+    <path d="M135,78 Q170,42 205,78 Z" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
+    <ellipse cx="170" cy="78" rx="28" ry="6" fill="#fef08a"/>
+
+    <line x1="460" y1="0" x2="460" y2="55"/>
+    <path d="M425,78 Q460,42 495,78 Z" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
+    <ellipse cx="460" cy="78" rx="28" ry="6" fill="#fef08a"/>
+
+    <line x1="730" y1="0" x2="730" y2="55"/>
+    <path d="M695,78 Q730,42 765,78 Z" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
+    <ellipse cx="730" cy="78" rx="28" ry="6" fill="#fef08a"/>
+  </g>
+
+  <!-- Back Supermarket Shelves -->
+  <rect x="45" y="135" width="810" height="16" rx="4" fill="url(#woodShelf)"/>
+  <rect x="45" y="235" width="810" height="16" rx="4" fill="url(#woodShelf)"/>
+
+  <!-- Top Shelf: Ceylon Tea Tins, Coffee Jars, Rice Packs -->
+  <g filter="url(#softShadow)">
+    <!-- Rice Bags -->
+    <rect x="75" y="72" width="54" height="64" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <rect x="83" y="88" width="38" height="24" rx="4" fill="#15803d"/>
+    <rect x="140" y="72" width="54" height="64" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+    <rect x="148" y="88" width="38" height="24" rx="4" fill="#b91c1c"/>
+
+    <!-- Tea Tins -->
+    <rect x="228" y="78" width="42" height="58" rx="6" fill="#065f46"/>
+    <rect x="228" y="78" width="42" height="10" rx="3" fill="#f59e0b"/>
+    <rect x="280" y="78" width="42" height="58" rx="6" fill="#047857"/>
+    <rect x="280" y="78" width="42" height="10" rx="3" fill="#fbbf24"/>
+
+    <!-- Coconut Oil Bottles -->
+    <rect x="360" y="70" width="28" height="66" rx="8" fill="#fef9c3" fill-opacity="0.9"/>
+    <rect x="367" y="60" width="14" height="12" rx="3" fill="#ca8a04"/>
+    <rect x="398" y="70" width="28" height="66" rx="8" fill="#fef9c3" fill-opacity="0.9"/>
+    <rect x="405" y="60" width="14" height="12" rx="3" fill="#ca8a04"/>
+
+    <!-- Beverage Bottles -->
+    <rect x="470" y="68" width="26" height="68" rx="9" fill="#e11d48"/>
+    <rect x="476" y="59" width="14" height="10" rx="2" fill="#fff"/>
+    <rect x="506" y="68" width="26" height="68" rx="9" fill="#f97316"/>
+    <rect x="512" y="59" width="14" height="10" rx="2" fill="#fff"/>
+    <rect x="542" y="68" width="26" height="68" rx="9" fill="#f8fafc"/>
+    <rect x="548" y="59" width="14" height="10" rx="2" fill="#2563eb"/>
+
+    <!-- Detergent & Household Boxes -->
+    <rect x="612" y="70" width="52" height="66" rx="6" fill="#2563eb"/>
+    <circle cx="638" cy="103" r="14" fill="#facc15"/>
+    <rect x="676" y="70" width="52" height="66" rx="6" fill="#0ea5e9"/>
+    <circle cx="702" cy="103" r="14" fill="#ffffff" opacity="0.85"/>
+    <rect x="742" y="76" width="46" height="60" rx="8" fill="#16a34a"/>
+    <rect x="798" y="76" width="46" height="60" rx="8" fill="#facc15"/>
+  </g>
+
+  <!-- Second Shelf: Spices, Noodles, Flour, Honey -->
+  <g filter="url(#softShadow)">
+    <rect x="85" y="176" width="46" height="60" rx="6" fill="#dc2626"/>
+    <rect x="142" y="176" width="46" height="60" rx="6" fill="#f59e0b"/>
+    <rect x="200" y="182" width="60" height="54" rx="8" fill="#fef08a"/>
+    <rect x="275" y="176" width="40" height="60" rx="10" fill="#78350f"/>
+    <rect x="325" y="176" width="40" height="60" rx="10" fill="#92400e"/>
+    <rect x="385" y="174" width="48" height="62" rx="6" fill="#ecfdf5"/>
+    <rect x="445" y="174" width="48" height="62" rx="6" fill="#fff7ed"/>
+    <rect x="515" y="178" width="52" height="58" rx="8" fill="#10b981"/>
+    <rect x="578" y="178" width="52" height="58" rx="8" fill="#059669"/>
+    <rect x="650" y="176" width="44" height="60" rx="8" fill="#e11d48"/>
+    <rect x="706" y="176" width="44" height="60" rx="8" fill="#f43f5e"/>
+    <rect x="765" y="176" width="68" height="60" rx="8" fill="#fef3c7"/>
+  </g>
+
+  <!-- Foreground Market Display Counter -->
+  <path d="M0,375 L900,375 L900,560 L0,560 Z" fill="url(#counterTop)"/>
+  <rect x="0" y="375" width="900" height="14" fill="#f5deb3" opacity="0.65"/>
+
+  <!-- Left Wooden Produce Crate: Fresh Tropical Fruits -->
+  <g transform="translate(55, 295)" filter="url(#softShadow)">
+    <rect x="0" y="30" width="235" height="95" rx="10" fill="url(#crateWood)"/>
+    <line x1="0" y1="62" x2="235" y2="62" stroke="#5c3817" stroke-width="3"/>
+    <line x1="0" y1="94" x2="235" y2="94" stroke="#5c3817" stroke-width="3"/>
+    <!-- Bananas -->
+    <path d="M24,35 Q46,-8 88,18 Q62,38 24,35 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+    <path d="M36,40 Q58,-2 98,24 Q72,44 36,40 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+    <!-- Apples -->
+    <circle cx="126" cy="24" r="22" fill="url(#appleGrad)"/>
+    <circle cx="158" cy="28" r="21" fill="url(#appleGrad)"/>
+    <!-- Oranges -->
+    <circle cx="195" cy="24" r="22" fill="url(#orangeGrad)"/>
+    <circle cx="215" cy="34" r="18" fill="url(#orangeGrad)"/>
+    <!-- Papaya -->
+    <ellipse cx="95" cy="36" rx="28" ry="17" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+  </g>
+
+  <!-- Center Woven Basket: Sri Lankan Rice & Spice Bowl -->
+  <g transform="translate(335, 285)" filter="url(#softShadow)">
+    <path d="M15,45 Q115,125 215,45 L195,120 Q115,150 35,120 Z" fill="#b47b44" stroke="#78350f" stroke-width="2"/>
+    <ellipse cx="115" cy="45" rx="100" ry="26" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <!-- Rice mound -->
+    <path d="M35,45 Q115,-10 195,45 Z" fill="#fffbeb"/>
+    <!-- Cinnamon & Green Leaves -->
+    <ellipse cx="170" cy="34" rx="16" ry="8" transform="rotate(-20 170 34)" fill="#16a34a"/>
+    <ellipse cx="184" cy="40" rx="14" ry="7" transform="rotate(15 184 40)" fill="#15803d"/>
+  </g>
+
+  <!-- Right Wooden Produce Crate: Fresh Vegetables -->
+  <g transform="translate(605, 295)" filter="url(#softShadow)">
+    <rect x="0" y="30" width="240" height="95" rx="10" fill="url(#crateWood)"/>
+    <line x1="0" y1="62" x2="240" y2="62" stroke="#5c3817" stroke-width="3"/>
+    <line x1="0" y1="94" x2="240" y2="94" stroke="#5c3817" stroke-width="3"/>
+    <!-- Pumpkin -->
+    <ellipse cx="48" cy="22" rx="30" ry="24" fill="#ea580c"/>
+    <ellipse cx="48" cy="22" rx="18" ry="24" fill="#f97316"/>
+    <!-- Tomatoes -->
+    <circle cx="104" cy="26" r="18" fill="url(#tomatoGrad)"/>
+    <circle cx="132" cy="28" r="18" fill="url(#tomatoGrad)"/>
+    <!-- Carrots -->
+    <path d="M158,34 L204,10 L209,22 Z" fill="#f97316"/>
+    <path d="M168,40 L214,20 L218,31 Z" fill="#ea580c"/>
+    <!-- Greens -->
+    <circle cx="212" cy="14" r="14" fill="#16a34a"/>
+    <circle cx="222" cy="24" r="12" fill="#22c55e"/>
+  </g>
+</svg>
